@@ -1,59 +1,72 @@
-# DocConverterUi
+Project: doc-converter-ui
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
+## Overview
 
-## Development server
+This repository contains a minimal Angular-based user interface for the DocConverter API. The UI provides a simple form to upload a document and request conversion (DOCX ↔ PDF). It is configured to call the API at `http://localhost:5072/api/convert` by default.
 
-To start a local development server, run:
+## Prerequisites
 
-```bash
-ng serve
-```
+- Node.js (recommended LTS) and npm
+- Angular CLI (optional for global commands)
+- Git
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Recommended versions
 
-## Code scaffolding
+- Node.js: latest LTS
+- npm: bundled with Node.js
+- When using the local package manager the project indicates `npm@11.13.0` in `package.json`.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Clone
 
-```bash
-ng generate component component-name
-```
+git clone https://your-repo-url.git
+cd doc-converter/doc-converter-ui
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Install dependencies
 
-```bash
-ng generate --help
-```
+npm install
 
-## Building
+## Available scripts
 
-To build the project run:
+- `npm start` — start the dev server (`ng serve`) on port `4500`.
+- `npm run build` — build the production bundle.
+- `npm run watch` — build in watch mode.
+- `npm test` — run unit tests.
 
-```bash
-ng build
-```
+## Configuration
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The UI's API base URL is configured in `src/app/converter/converter.service.ts` as `http://localhost:5072/api/convert`. Update this value if your API runs on a different host or port. When running the Angular dev server, CORS must allow requests from `http://localhost:4500` (the backend CORS policy includes this origin by default).
 
-## Running unit tests
+## Running locally
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Ensure the backend API is running (see DocConverter/README.md).
+2. From the UI folder run:
 
-```bash
-ng test
-```
+npm start
 
-## Running end-to-end tests
+3. Open a browser at `http://localhost:4500` and use the UI to upload files and download converted results.
 
-For end-to-end (e2e) testing, run:
+## API usage (behind the scenes)
 
-```bash
-ng e2e
-```
+The UI performs a `POST` to `http://localhost:5072/api/convert/{mode}` with a `FormData` body containing a single field `file`. `{mode}` is either `docx-to-pdf` or `pdf-to-docx`.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Example curl (same as backend examples)
 
-## Additional Resources
+curl -X POST "http://localhost:5072/api/convert/docx-to-pdf" -F "file=@/path/to/input.docx" --output output.pdf
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Development notes
+
+- The UI uses the native browser `fetch` through Angular's `HttpClient` (`withFetch()` configured in `app.config.ts`).
+- For quick testing you can run the Angular dev server and call the API directly from the browser or via the UI.
+
+## Troubleshooting
+
+- If the UI is unable to contact the API, confirm the API is running and that CORS is configured correctly.
+- Use browser devtools network tab to inspect requests and responses.
+
+## Contributing
+
+PRs are welcome. Please include a brief description of changes and testing steps.
+
+## License
+
+Specify license information here.

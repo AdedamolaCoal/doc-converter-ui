@@ -1,0 +1,73 @@
+<div class="page">
+  <div class="card">
+    <h1 class="title">Doc Converter</h1>
+    <p class="subtitle">Convert documents instantly, free and private.</p>
+
+    <!-- Mode Toggle -->
+    <div class="mode-toggle">
+      <button [class.active]="mode() === 'docx-to-pdf'" (click)="setMode('docx-to-pdf')">
+        DOCX → PDF
+      </button>
+      <button [class.active]="mode() === 'pdf-to-docx'" (click)="setMode('pdf-to-docx')">
+        PDF → DOCX
+      </button>
+    </div>
+
+    <!-- Drop Zone -->
+    <div
+      class="dropzone"
+      [class.drag-over]="isDragOver()"
+      [class.has-file]="selectedFile()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave()"
+      (drop)="onDrop($event)"
+      (click)="fileInput.click()"
+    >
+      @if (selectedFile()) {
+        <div class="file-info">
+          <span class="file-icon">📄</span>
+          <span class="file-name">{{ selectedFile()!.name }}</span>
+          <span class="file-size">{{ (selectedFile()!.size / 1024).toFixed(1) }} KB</span>
+        </div>
+      } @else {
+        <div class="drop-prompt">
+          <span class="upload-icon">⬆</span>
+          <p>
+            Drag & drop your <strong>{{ acceptedExtension() }}</strong> file here
+          </p>
+          <p class="or">or click to browse</p>
+        </div>
+      }
+    </div>
+
+    <input
+      #fileInput
+      type="file"
+      [accept]="acceptedExtension()"
+      (change)="onFileSelected($event)"
+      hidden
+    />
+
+    <!-- Error -->
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <!-- Convert Button -->
+    <button class="convert-btn" [disabled]="!canConvert()" (click)="convert()">
+      @if (state() === 'converting') {
+        Converting...
+      } @else {
+        Convert to {{ outputExtension() }}
+      }
+    </button>
+
+    <!-- Done State -->
+    @if (state() === 'done') {
+      <div class="success">
+        ✅ Done! Your file downloaded automatically.
+        <button class="reset-btn" (click)="reset()">Convert another</button>
+      </div>
+    }
+  </div>
+</div>
